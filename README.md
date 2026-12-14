@@ -2,8 +2,6 @@
 
 TP : API REST de gestion d'un refuge (animaux et adoptants) avec **FastAPI**, l'ORM **SQLModel** et **SQLite**, plus un petit front HTML/JS.
 
-Le cours complet est dans [`COURS.md`](COURS.md).
-
 ## Lancer le projet
 
 ```bash

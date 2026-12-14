@@ -5,3 +5,6 @@ __pycache__/
 refuge.db
 *.log
 .env
+
+# Notes de cours personnelles
+COURS.md
