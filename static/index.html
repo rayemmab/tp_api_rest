@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refuge animalier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🐾 Refuge animalier</h1>
+    <nav>
+      <button class="tab active" data-tab="animals">Animaux</button>
+      <button class="tab" data-tab="adopters">Adoptants</button>
+      <a href="/docs" target="_blank">Documentation API ↗</a>
+    </nav>
+  </header>
+
+  <p id="message" role="status"></p>
+
+  <main>
+    <!-- ===== Animaux ===== -->
+    <section id="animals" class="panel">
+      <form id="animal-form">
+        <h2 id="animal-form-title">Ajouter un animal</h2>
+        <input type="hidden" name="id">
+        <label>Nom <input name="name" required maxlength="50"></label>
+        <label>Espèce
+          <select name="species" required>
+            <option value="chien">Chien</option>
+            <option value="chat">Chat</option>
+            <option value="lapin">Lapin</option>
+            <option value="autre">Autre</option>
+          </select>
+        </label>
+        <label>Race <input name="breed" maxlength="50"></label>
+        <label>Âge <input name="age" type="number" min="0" max="40" required></label>
+        <label>Statut
+          <select name="status">
+            <option value="disponible">Disponible</option>
+            <option value="reserve">Réservé</option>
+            <option value="adopte">Adopté</option>
+          </select>
+        </label>
+        <label>Arrivée <input name="arrival_date" type="date"></label>
+        <label class="wide">Description <textarea name="description" maxlength="500" rows="2"></textarea></label>
+        <div class="actions">
+          <button type="submit">Enregistrer</button>
+          <button type="button" id="animal-cancel" class="secondary">Annuler</button>
+        </div>
+      </form>
+
+      <div class="filters">
+        <input id="search" placeholder="Rechercher un nom…">
+        <select id="filter-status">
+          <option value="">Tous les statuts</option>
+          <option value="disponible">Disponible</option>
+          <option value="reserve">Réservé</option>
+          <option value="adopte">Adopté</option>
+        </select>
+        <select id="filter-species">
+          <option value="">Toutes les espèces</option>
+          <option value="chien">Chien</option>
+          <option value="chat">Chat</option>
+          <option value="lapin">Lapin</option>
+          <option value="autre">Autre</option>
+        </select>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>#</th><th>Nom</th><th>Espèce</th><th>Race</th><th>Âge</th><th>Statut</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="animals-body"></tbody>
+      </table>
+    </section>
+
+    <!-- ===== Adoptants ===== -->
+    <section id="adopters" class="panel hidden">
+      <form id="adopter-form">
+        <h2 id="adopter-form-title">Ajouter un adoptant</h2>
+        <input type="hidden" name="id">
+        <label>Prénom <input name="first_name" required maxlength="50"></label>
+        <label>Nom <input name="last_name" required maxlength="50"></label>
+        <label>Email <input name="email" type="email" required></label>
+        <label>Téléphone <input name="phone" maxlength="20"></label>
+        <div class="actions">
+          <button type="submit">Enregistrer</button>
+          <button type="button" id="adopter-cancel" class="secondary">Annuler</button>
+        </div>
+      </form>
+
+      <table>
+        <thead>
+          <tr><th>#</th><th>Prénom</th><th>Nom</th><th>Email</th><th>Téléphone</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="adopters-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Fenêtre d'adoption -->
+  <dialog id="adopt-dialog">
+    <form method="dialog" id="adopt-form">
+      <h2>Adopter <span id="adopt-name"></span></h2>
+      <label>Adoptant <select name="adopter_id" id="adopt-select" required></select></label>
+      <div class="actions">
+        <button type="submit" value="ok">Valider l'adoption</button>
+        <button type="submit" value="cancel" formnovalidate class="secondary">Annuler</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

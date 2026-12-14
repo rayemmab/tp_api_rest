@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f6f4f0;
+  color: #222;
+}
+
+header {
+  background: #2f5d50;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+header h1 { margin: 0; font-size: 1.5rem; }
+nav { display: flex; gap: .5rem; align-items: center; }
+nav a { color: white; margin-left: 1rem; }
+
+.tab {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, .5);
+}
+.tab.active { background: white; color: #2f5d50; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 1rem 2rem 3rem; }
+.hidden { display: none; }
+
+#message { max-width: 1100px; margin: 1rem auto 0; padding: 0 2rem; min-height: 1.5rem; font-weight: 600; }
+#message.error { color: #b3261e; }
+#message.success { color: #2f5d50; }
+
+form {
+  background: white;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: .75rem 1rem;
+  margin-bottom: 1.5rem;
+}
+form h2 { grid-column: 1 / -1; margin: 0; font-size: 1.1rem; }
+label { display: flex; flex-direction: column; font-size: .85rem; gap: .25rem; }
+label.wide, .actions { grid-column: 1 / -1; }
+.actions { display: flex; gap: .5rem; }
+
+input, select, textarea { padding: .45rem; border: 1px solid #bbb; border-radius: 4px; font: inherit; }
+
+button {
+  padding: .45rem .9rem;
+  border: none;
+  border-radius: 4px;
+  background: #2f5d50;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+}
+button.secondary { background: #ddd; color: #222; }
+button.danger { background: #b3261e; }
+button.small { padding: .25rem .6rem; font-size: .85rem; }
+
+.filters { display: flex; gap: .5rem; margin-bottom: .75rem; flex-wrap: wrap; }
+
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; }
+th, td { padding: .6rem .75rem; text-align: left; border-bottom: 1px solid #eee; }
+th { background: #e8ece9; font-size: .85rem; }
+td.row-actions { display: flex; gap: .35rem; flex-wrap: wrap; }
+
+.badge { padding: .15rem .5rem; border-radius: 999px; font-size: .8rem; }
+.badge.disponible { background: #d7f0dd; }
+.badge.reserve { background: #fbecc4; }
+.badge.adopte { background: #dfe3f3; }
+
+dialog { border: none; border-radius: 8px; padding: 0; }
+dialog form { margin: 0; grid-template-columns: 1fr; min-width: 320px; }
